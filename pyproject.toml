@@ -1,0 +1,43 @@
+[project]
+name = "flash_attn_triton"
+version = "0.1.0"
+dependencies = [
+    "torch+cu130",
+]
+
+[dependency-groups]
+dev = [
+    "nvitop",
+    "pre-commit",
+    "jupyterlab",
+    "rich",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu130"
+default = true
+explicit = true
+
+[[tool.uv.index]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cuda" }
+]
+torchvision = [
+    { index = "pytorch-cuda"}
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+ignore = ["E722", "E731", "F722"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
